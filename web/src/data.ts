@@ -286,12 +286,12 @@ export const brain: BrainNode[] = [
     id: "anime",
     title: "Anime",
     sub: "Naruto · JJK · Vinland Saga",
-    src: "",
+    src: "photos/anime-naruto.jpg",
     body: "Naruto is my all-time favorite. JJK and Vinland Saga are right behind it.",
     photos: [
-      { caption: "Naruto · all-time favorite", src: "" },
-      { caption: "Jujutsu Kaisen", src: "" },
-      { caption: "Vinland Saga", src: "" },
+      { caption: "Naruto · all-time favorite", src: "photos/anime-naruto.jpg" },
+      { caption: "Jujutsu Kaisen", src: "photos/anime-jjk.jpg" },
+      { caption: "Vinland Saga", src: "photos/anime-vinland.jpg" },
     ],
   },
   {
