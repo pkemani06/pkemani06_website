@@ -911,3 +911,5 @@ footer .flagbar { margin-left: auto; margin-right: auto; }
   .pipe { gap: 40px; }
   .stage:not(:last-child)::after { content: ""; width: 2px; height: 28px; margin-top: 18px; background: linear-gradient(var(--line), transparent); }
 }
+
+.bn-thumb img { object-position: 50% 22%; }
