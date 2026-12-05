@@ -268,7 +268,7 @@ export const brain: BrainNode[] = [
     id: "pitch",
     title: "The pitch",
     sub: "First team all-state",
-    src: "photos/soccer-cover.jpg",
+    src: "photos/soccer-balls.jpg",
     photos: [
       { caption: "First team all-state", src: "photos/soccer-allstate.jpg" },
       { caption: "On the ball", src: "photos/soccer-ball.jpg" },
