@@ -101,12 +101,14 @@ function Home({ open }: { open: (v: View) => void }) {
       </Chapter>
 
       <Chapter id="stack" title="My Stack" kicker="What I build with" accent="green">
-        <div className="stack-grid">
+        <div className="pipe">
           {stack.map((g, i) => (
-            <Reveal key={g.group} delay={i * 70}>
-              <div className="stack-group">
-                <h3 className="stack-name">{g.group}</h3>
-                <div className="logo-grid">
+            <Reveal key={g.group} delay={i * 120}>
+              <div className={`stage s${i}`}>
+                <span className="stage-dot" aria-hidden />
+                <span className="stage-verb mono">{g.verb}</span>
+                <h3 className="stage-name">{g.group}</h3>
+                <div className="stage-logos">
                   {g.items.map((it) => (
                     <StackLogo key={it} name={it} />
                   ))}

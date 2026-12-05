@@ -57,11 +57,12 @@ export const now = [
   { label: "Incoming", title: "Coinbase", note: "SWE Intern · Summer 2027" },
 ];
 
+// Reads left to right like a pipeline: write it, train it, serve it, ship it.
 export const stack = [
-  { group: "ML / AI", items: ["PyTorch", "NumPy", "Ollama"] },
-  { group: "Infra", items: ["Docker", "Kubernetes", "HPC"] },
-  { group: "Backend", items: ["FastAPI", "PostgreSQL", "MongoDB", "Redis"] },
-  { group: "Languages", items: ["Python", "C++", "C", "Go"] },
+  { group: "Languages", verb: "Write it", items: ["Python", "C++", "C", "Go"] },
+  { group: "ML / AI", verb: "Train it", items: ["PyTorch", "NumPy", "Ollama"] },
+  { group: "Backend", verb: "Serve it", items: ["FastAPI", "PostgreSQL", "MongoDB", "Redis"] },
+  { group: "Infra", verb: "Ship it", items: ["Docker", "Kubernetes", "HPC"] },
 ];
 
 export type Job = {

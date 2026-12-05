@@ -884,3 +884,30 @@ footer .flagbar { margin-left: auto; margin-right: auto; }
   .stack-name::after { margin-left: auto; margin-right: auto; }
   .logo-grid { justify-content: center; gap: 14px 28px; }
 }
+
+/* ---------- stack v3: pipeline, left to right ---------- */
+.pipe { position: relative; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 8px; }
+.pipe::before {
+  content: ""; position: absolute; top: 15px; left: 12.5%; right: 12.5%; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--green), var(--red) 50%, var(--yellow));
+}
+.stage { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+.stage-dot { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--bg); box-shadow: 0 0 0 2px currentColor; background: currentColor; position: relative; z-index: 1; }
+.stage.s0 .stage-dot { color: var(--green); }
+.stage.s1 .stage-dot { color: #7f6a3a; }
+.stage.s2 .stage-dot { color: var(--red); }
+.stage.s3 .stage-dot { color: var(--gold); }
+.stage-verb { margin-top: 22px; font-size: 10.5px; color: var(--ink-3); }
+.stage-name { margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; }
+.stage-logos { margin-top: 26px; display: grid; gap: 22px; justify-items: center; }
+.stage-logos .logo-tile { min-width: 0; }
+@media (max-width: 760px) {
+  .pipe { grid-template-columns: 1fr; gap: 46px; padding-left: 0; }
+  .pipe::before { left: 50%; right: auto; top: 12px; bottom: 120px; width: 2px; height: auto; transform: translateX(-1px); background: linear-gradient(var(--green), var(--red) 50%, var(--yellow)); }
+  .stage-logos { grid-template-columns: repeat(2, auto); gap: 18px 34px; }
+}
+@media (max-width: 760px) {
+  .pipe::before { display: none; }
+  .pipe { gap: 40px; }
+  .stage:not(:last-child)::after { content: ""; width: 2px; height: 28px; margin-top: 18px; background: linear-gradient(var(--line), transparent); }
+}
