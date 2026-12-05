@@ -311,11 +311,14 @@ export const brain: BrainNode[] = [
   },
 ];
 
-// The playlist. The player plays 30s previews and skips any song that has none.
+// Calm instrumentals. The player plays 30s previews and skips any song that has none.
 export const tracks = [
-  { title: "Ginger Me", artist: "Rema" },
-  { title: "Pardon Madame", artist: "Hugo Nyamè" },
-  { title: "Location", artist: "Burna Boy" },
+  { title: "Nuvole Bianche", artist: "Ludovico Einaudi" },
+  { title: "River Flows in You", artist: "Yiruma" },
+  { title: "One Summer's Day", artist: "Joe Hisaishi" },
+  { title: "Aruarian Dance", artist: "Nujabes" },
+  { title: "Sadness and Sorrow", artist: "Toshio Masuda" },
+  { title: "On the Nature of Daylight", artist: "Max Richter" },
 ];
 
 // Your photos. Drop files in web/public/photos/ and put the path here,
