@@ -28,5 +28,7 @@ Easter egg: tap the star next to the name 5 times.
       The deck auto-cycles every 8s and the Live tab plays the video on loop.
 - [ ] Live URLs for AtlasPrep and Gigi Psychiatric
 - [ ] Photos for the brain map nodes (pitch, Browns, anime, Wolves) and UMBC photo on the Arrival page
-- [ ] Email + LinkedIn in `data.ts`; resume.pdf in `web/public/`
-- [ ] Confirm dates for Northrop, DIDARA, RIT, Vinjamuri
+- [ ] Apple Music: your link is a *library* link (opens in Apple Music, can't embed). For an in-page player,
+      make the playlist public, copy its share link, convert to `https://embed.music.apple.com/...`, set `appleMusicEmbed`.
+- [ ] Revoke the Apple key in `music-transfer` (auth-server/apple-private_key.p8), delete it, add `*.p8` to .gitignore
+- [ ] resume.pdf in `web/public/` is the Fintech version and has your phone number in it. Swap if you don't want that public.

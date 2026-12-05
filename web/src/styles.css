@@ -843,3 +843,17 @@ footer .flagbar { margin-left: auto; margin-right: auto; }
 
 .player-open { display: block; margin-top: 12px; text-align: center; font-size: 11px; color: var(--green); }
 .player-open:hover { text-decoration: underline; }
+
+/* player v2: real playback */
+.player-bar { display: flex; align-items: center; gap: 8px; }
+.player-play {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: #fff; font-size: 13px;
+  display: grid; place-items: center; box-shadow: 0 6px 16px -6px rgba(47,125,91,.6); transition: transform .2s;
+}
+.player-play:hover { transform: scale(1.07); }
+.bars:not(.live) i { animation-play-state: paused; }
+.player-note { margin-top: 8px; font-size: 11px; color: var(--ink-3); text-align: center; }
+@media (max-width: 520px) { .player .skip { display: inline-grid; } .player-pill { max-width: 150px; } }
+
+/* the player must sit above page content or the hero scene swallows its clicks */
+.player { position: fixed; z-index: 60; }

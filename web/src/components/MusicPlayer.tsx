@@ -1,21 +1,75 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { me, tracks } from "../data";
 
 // Floating player that stays with you the whole scroll.
-// If you set me.appleMusicEmbed in data.ts, the panel shows your real
-// Apple Music playlist (plays previews, or full songs if the visitor is signed in).
+// It plays 30-second previews straight from Apple Music's public search API,
+// so it makes real sound with no sign-in. If me.appleMusicEmbed is set, the
+// panel shows that full Apple Music embed instead.
+type Status = "idle" | "loading" | "playing" | "paused" | "missing";
+
 export function MusicPlayer() {
   const [open, setOpen] = useState(false);
   const [i, setI] = useState(0);
+  const [status, setStatus] = useState<Status>("idle");
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const cache = useRef<Record<string, string | null>>({});
   const t = tracks[i];
 
-  const next = () => {
-    if (i + 1 < tracks.length) setI(i + 1);
-    else setI(0);
+  const preview = async (idx: number): Promise<string | null> => {
+    const tr = tracks[idx];
+    const key = `${tr.title} ${tr.artist}`;
+    if (key in cache.current) return cache.current[key];
+    try {
+      const r = await fetch(
+        `https://itunes.apple.com/search?term=${encodeURIComponent(key)}&media=music&entity=song&limit=5`
+      );
+      const j = await r.json();
+      const hit =
+        (j.results || []).find((x: { artistName: string; previewUrl?: string }) =>
+          x.previewUrl && x.artistName.toLowerCase().includes(tr.artist.toLowerCase().split(" ")[0])
+        ) || (j.results || []).find((x: { previewUrl?: string }) => x.previewUrl);
+      cache.current[key] = hit ? hit.previewUrl : null;
+    } catch {
+      cache.current[key] = null;
+    }
+    return cache.current[key];
   };
+
+  const play = async (idx: number) => {
+    setI(idx);
+    setStatus("loading");
+    const url = await preview(idx);
+    if (!url || !audio.current) return setStatus("missing");
+    audio.current.src = url;
+    try {
+      await audio.current.play();
+      setStatus("playing");
+    } catch {
+      setStatus("paused");
+    }
+  };
+
+  const toggle = () => {
+    const a = audio.current;
+    if (status === "playing" && a) {
+      a.pause();
+      setStatus("paused");
+    } else if (status === "paused" && a && a.src) {
+      a.play().then(() => setStatus("playing")).catch(() => {});
+    } else {
+      play(i);
+    }
+  };
+
+  const next = () => play((i + 1) % tracks.length);
+
+  useEffect(() => () => audio.current?.pause(), []);
+
+  const playing = status === "playing";
 
   return (
     <div className={`player ${open ? "open" : ""}`}>
+      <audio ref={audio} onEnded={next} preload="none" />
       {open && (
         <div className="player-panel">
           <div className="player-head">
@@ -35,17 +89,15 @@ export function MusicPlayer() {
           ) : (
             <ol className="tracklist">
               {tracks.map((tr, idx) => (
-                <li key={tr.title} className={idx === i ? "on" : ""}>
-                  <button onClick={() => setI(idx)}>
-                    <span className="mono n">{String(idx + 1).padStart(2, "0")}</span>
+                <li key={tr.title + tr.artist} className={idx === i ? "on" : ""}>
+                  <button onClick={() => play(idx)}>
+                    <span className="mono n">{idx === i && playing ? "♪" : String(idx + 1).padStart(2, "0")}</span>
                     <span className="tt">{tr.title}</span>
                     <span className="ta">{tr.artist}</span>
                   </button>
                   <a
                     className="am"
-                    href={`https://music.apple.com/us/search?term=${encodeURIComponent(
-                      tr.title + " " + tr.artist
-                    )}`}
+                    href={`https://music.apple.com/us/search?term=${encodeURIComponent(tr.title + " " + tr.artist)}`}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Open ${tr.title} in Apple Music`}
@@ -56,6 +108,9 @@ export function MusicPlayer() {
               ))}
             </ol>
           )}
+          {status === "missing" && !me.appleMusicEmbed && (
+            <p className="player-note mono">No preview for this one. Tap ↗ to open it in Apple Music.</p>
+          )}
           {me.appleMusicPlaylist && (
             <a className="player-open mono" href={me.appleMusicPlaylist} target="_blank" rel="noreferrer">
               Open my playlist in Apple Music ↗
@@ -63,23 +118,26 @@ export function MusicPlayer() {
           )}
         </div>
       )}
-      <button className="player-pill" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <span className="bars" aria-hidden>
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="np">
-          <span className="tt">{t.title}</span>
-          <span className="ta">{t.artist}</span>
-        </span>
-      </button>
-      {!open && (
+      <div className="player-bar">
+        <button className="player-play" onClick={toggle} aria-label={playing ? "Pause" : "Play"}>
+          {status === "loading" ? "…" : playing ? "❚❚" : "▶"}
+        </button>
+        <button className="player-pill" onClick={() => setOpen(!open)} aria-expanded={open}>
+          <span className={`bars ${playing ? "live" : ""}`} aria-hidden>
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="np">
+            <span className="tt">{t.title}</span>
+            <span className="ta">{t.artist}</span>
+          </span>
+        </button>
         <button className="icon-btn skip" onClick={next} aria-label="Next track">
           ⏭
         </button>
-      )}
+      </div>
     </div>
   );
 }
