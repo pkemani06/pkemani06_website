@@ -913,3 +913,7 @@ footer .flagbar { margin-left: auto; margin-right: auto; }
 }
 
 .bn-thumb img { object-position: 50% 22%; }
+
+/* v4.2: bigger hero photo */
+.popout { width: clamp(160px, min(15vw, 31vh), 260px); }
+@media (max-width: 1000px) { .popout { width: 230px; } }

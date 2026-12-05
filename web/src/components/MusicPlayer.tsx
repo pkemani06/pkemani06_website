@@ -42,6 +42,7 @@ export function MusicPlayer() {
     const url = await preview(idx);
     if (!url || !audio.current) {
       if (tries + 1 < tracks.length) return play((idx + 1) % tracks.length, tries + 1);
+      setI(0);
       setStatus("missing");
       return false;
     }
