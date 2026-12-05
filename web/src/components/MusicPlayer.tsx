@@ -35,11 +35,15 @@ export function MusicPlayer() {
     return cache.current[key];
   };
 
-  const play = async (idx: number) => {
+  // Plays track idx, or the next one that has a preview. Gives up after one lap.
+  const play = async (idx: number, tries = 0): Promise<void> => {
     setI(idx);
     setStatus("loading");
     const url = await preview(idx);
-    if (!url || !audio.current) return setStatus("missing");
+    if (!url || !audio.current) {
+      if (tries + 1 < tracks.length) return play((idx + 1) % tracks.length, tries + 1);
+      return setStatus("missing");
+    }
     audio.current.src = url;
     try {
       await audio.current.play();
@@ -109,7 +113,7 @@ export function MusicPlayer() {
             </ol>
           )}
           {status === "missing" && !me.appleMusicEmbed && (
-            <p className="player-note mono">No preview for this one. Tap ↗ to open it in Apple Music.</p>
+            <p className="player-note mono">Previews are not loading right now. Tap ↗ to open a song in Apple Music.</p>
           )}
           {me.appleMusicPlaylist && (
             <a className="player-open mono" href={me.appleMusicPlaylist} target="_blank" rel="noreferrer">

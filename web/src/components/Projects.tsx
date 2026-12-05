@@ -151,6 +151,8 @@ function Slide({ p }: { p: Project }) {
             <video src={p.walkthrough} className="shot" autoPlay muted loop playsInline />
           ) : p.shot ? (
             <img src={p.shot} alt={`${p.name} screenshot`} className="shot" loading="lazy" />
+          ) : p.live ? (
+            <iframe src={p.live} title={`${p.name} live site`} className="live-frame" loading="lazy" />
           ) : (
             <div className="shot-empty">
               <span className="mono">Live walkthrough coming</span>

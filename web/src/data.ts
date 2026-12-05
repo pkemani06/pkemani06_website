@@ -191,7 +191,7 @@ export const projects: Project[] = [
     line: "Live site for a psychiatric practice with real-time booking and email confirmations.",
     stat: "300+ patients served",
     stack: ["React", "Express", "SendGrid", "Railway"],
-    live: "", // TODO: live URL
+    live: "https://gigi-psychiatric-services.vercel.app/",
     code: "https://github.com/pkemani06/gigi-psychiatric-services",
     file: "backend/server.js",
     snippet: gigiCode,
@@ -305,13 +305,16 @@ export const brain: BrainNode[] = [
   },
 ];
 
+// Calm picks. The player plays 30s previews and skips any song that has none.
 export const tracks = [
   { title: "Calm Down", artist: "Rema" },
-  { title: "Last Last", artist: "Burna Boy" },
+  { title: "Dumebi", artist: "Rema" },
   { title: "Fall", artist: "Davido" },
+  { title: "Unavailable", artist: "Davido" },
   { title: "Personally", artist: "P-Square" },
   { title: "Ye", artist: "Burna Boy" },
-  { title: "Unavailable", artist: "Davido" },
+  { title: "On the Low", artist: "Burna Boy" },
+  { title: "Ginger Me", artist: "Rema" },
 ];
 
 // Your photos. Drop files in web/public/photos/ and put the path here,
