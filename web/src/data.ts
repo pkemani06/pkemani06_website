@@ -13,6 +13,7 @@ export const me = {
   links: [
     { label: "GitHub", href: "https://github.com/pkemani06" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/pkemani/" },
+    { label: "Instagram", href: "https://www.instagram.com/princeprograms/" },
     { label: "Resume", href: "/resume.pdf" }, // drop resume.pdf into web/public/
   ],
   // Paste an Apple Music playlist embed URL here, e.g.
