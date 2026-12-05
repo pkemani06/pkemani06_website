@@ -311,16 +311,11 @@ export const brain: BrainNode[] = [
   },
 ];
 
-// Calm picks. The player plays 30s previews and skips any song that has none.
+// The playlist. The player plays 30s previews and skips any song that has none.
 export const tracks = [
-  { title: "Calm Down", artist: "Rema" },
-  { title: "Dumebi", artist: "Rema" },
-  { title: "Fall", artist: "Davido" },
-  { title: "Unavailable", artist: "Davido" },
-  { title: "Personally", artist: "P-Square" },
-  { title: "Ye", artist: "Burna Boy" },
-  { title: "On the Low", artist: "Burna Boy" },
   { title: "Ginger Me", artist: "Rema" },
+  { title: "Pardon Madame", artist: "Hugo Nyamè" },
+  { title: "Location", artist: "Burna Boy" },
 ];
 
 // Your photos. Drop files in web/public/photos/ and put the path here,
