@@ -1,0 +1,33 @@
+def generate_from_pdf(pdf_path):
+    # --- Extract full text from PDF ---
+    new_pdf_name = pdf_path.split("/")[-1]
+    doc = fitz.open(pdf_path)
+    full_text = "\n".join([page.get_text("text") for page in doc])
+
+    # --- PART A: Summarize slides into JSON ---
+    prompt_a = f"""
+    You are an educational summarizer.
+    Read the lecture slides text below and produce a JSON file in this exact format:
+
+    {{
+      "deck_title": "Course · Topic",
+      "topics": [
+        {{
+          "summary_text": "≤ 800 chars, student-friendly explanation of the concept."
+        }}
+      ]
+    }}
+
+    Rules:
+    - Do not include markdown fences (```).
+    - Do not add commentary outside the JSON.
+    - "deck_title" should be the course name or main topic of the slides.
+    - Each "summary_text" should summarize one concept or slide, concise and clear.
+
+    Here is the lecture text:
+    {full_text}
+    """
+    
+    response_a = my_model.generate_content(prompt_a)
+    clean_a = stripText(response_a.text)
+    decoded_a = clean_a.encode("utf-8").decode("unicode_escape")
