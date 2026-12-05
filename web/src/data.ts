@@ -267,7 +267,12 @@ export const brain: BrainNode[] = [
     id: "pitch",
     title: "The pitch",
     sub: "First team all-state",
-    src: "",
+    src: "photos/soccer-allstate.jpg",
+    photos: [
+      { caption: "First team all-state", src: "photos/soccer-allstate.jpg" },
+      { caption: "On the ball", src: "photos/soccer-ball.jpg" },
+      { caption: "Celebrating a goal", src: "photos/soccer-goal.jpg" },
+    ],
     body: "Played all through high school and made first team all-state. Now I captain my club team. Man City till I die.",
   },
   {
