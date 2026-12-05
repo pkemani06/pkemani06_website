@@ -36,29 +36,34 @@ export function MusicPlayer() {
   };
 
   // Plays track idx, or the next one that has a preview. Gives up after one lap.
-  const play = async (idx: number, tries = 0): Promise<void> => {
+  const play = async (idx: number, tries = 0): Promise<boolean> => {
     setI(idx);
     setStatus("loading");
     const url = await preview(idx);
     if (!url || !audio.current) {
       if (tries + 1 < tracks.length) return play((idx + 1) % tracks.length, tries + 1);
-      return setStatus("missing");
+      setStatus("missing");
+      return false;
     }
     audio.current.src = url;
     try {
       await audio.current.play();
       setStatus("playing");
+      return true;
     } catch {
       setStatus("paused");
+      return false;
     }
   };
 
   const toggle = () => {
     const a = audio.current;
     if (status === "playing" && a) {
+      userPaused.current = true;
       a.pause();
       setStatus("paused");
     } else if (status === "paused" && a && a.src) {
+      userPaused.current = false;
       a.play().then(() => setStatus("playing")).catch(() => {});
     } else {
       play(i);
@@ -67,7 +72,31 @@ export function MusicPlayer() {
 
   const next = () => play((i + 1) % tracks.length);
 
-  useEffect(() => () => audio.current?.pause(), []);
+  // Start the music as soon as the site opens. Browsers block sound until the visitor
+  // interacts, so if the first try is refused we start on their first tap, click or key.
+  const userPaused = useRef(false);
+  useEffect(() => {
+    let cancelled = false;
+    const events = ["pointerdown", "keydown", "touchend"] as const;
+    const onGesture = (e: Event) => {
+      const a = audio.current;
+      if (!a || userPaused.current) return;
+      if ((e.target as HTMLElement | null)?.closest?.(".player")) return;
+      if (a.src) a.play().then(() => setStatus("playing")).catch(() => {});
+      else play(0);
+      cleanup();
+    };
+    const cleanup = () => events.forEach((ev) => window.removeEventListener(ev, onGesture));
+    play(0).then((ok) => {
+      if (!ok && !cancelled) events.forEach((ev) => window.addEventListener(ev, onGesture));
+    });
+    return () => {
+      cancelled = true;
+      cleanup();
+      audio.current?.pause();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const playing = status === "playing";
 
