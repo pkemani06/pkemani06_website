@@ -105,7 +105,7 @@ function Home({ open }: { open: (v: View) => void }) {
           {stack.map((g, i) => (
             <Reveal key={g.group} delay={i * 70}>
               <div className="stack-group">
-                <span className="mono label">{g.group}</span>
+                <h3 className="stack-name">{g.group}</h3>
                 <div className="logo-grid">
                   {g.items.map((it) => (
                     <StackLogo key={it} name={it} />

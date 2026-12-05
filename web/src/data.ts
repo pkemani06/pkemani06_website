@@ -47,7 +47,6 @@ export const arrival = {
   ],
   badges: [
     "Meyerhoff Scholar · M36",
-    "HHMI Scholar",
     "ColorStack E-Board · Events Chair",
     "3.84 GPA",
   ],

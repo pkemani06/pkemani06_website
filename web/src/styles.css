@@ -859,3 +859,28 @@ footer .flagbar { margin-left: auto; margin-right: auto; }
 .player { position: fixed; z-index: 60; }
 
 .live-frame { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; background: #fff; }
+
+/* ---------- stack v2: an open index, no boxes ---------- */
+.stack-grid { display: block; max-width: 880px; border-bottom: 1px solid var(--line); }
+.stack-group {
+  height: auto; display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 24px;
+  padding: 30px 4px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none;
+  backdrop-filter: none; text-align: left;
+}
+.stack-name { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; color: var(--ink); }
+.stack-name::after { content: ""; display: block; width: 22px; height: 2px; margin-top: 10px; background: var(--gold); transition: width .4s; }
+.stack-group:hover .stack-name::after { width: 48px; }
+.logo-grid { display: flex; flex-wrap: wrap; gap: 14px 38px; }
+.logo-tile {
+  flex-direction: column; gap: 9px; padding: 0; min-width: 52px; background: none; border: 0; box-shadow: none; border-radius: 0;
+}
+.logo-tile svg { width: 36px; height: 36px; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.logo-tile span { font-size: 11px; letter-spacing: .06em; font-family: var(--mono, ui-monospace, monospace); opacity: .65; }
+.logo-tile:hover { border: 0; box-shadow: none; transform: none; }
+.logo-tile:hover svg { transform: translateY(-5px) scale(1.08); }
+.logo-tile:hover span { opacity: 1; color: var(--green); }
+@media (max-width: 640px) {
+  .stack-group { grid-template-columns: 1fr; gap: 16px; padding: 24px 4px; text-align: center; }
+  .stack-name::after { margin-left: auto; margin-right: auto; }
+  .logo-grid { justify-content: center; gap: 14px 28px; }
+}
